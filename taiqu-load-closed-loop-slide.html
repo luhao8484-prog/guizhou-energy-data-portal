@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>核心业务闭环流向 - 智能化改造主线</title>
+<style>
+  :root {
+    --bg-1: #07111f;
+    --bg-2: #0b1a31;
+    --bg-3: #13335d;
+    --line-1: rgba(109, 198, 255, 0.18);
+    --line-2: rgba(82, 152, 255, 0.32);
+    --text-1: #eef6ff;
+    --text-2: rgba(238, 246, 255, 0.74);
+    --text-3: rgba(238, 246, 255, 0.56);
+    --cyan: #58e6ff;
+    --blue: #3d82ff;
+    --violet: #8167ff;
+    --green: #48dfa8;
+    --amber: #ffc863;
+    --red: #ff7d7d;
+    --panel: rgba(8, 20, 40, 0.56);
+    --panel-strong: rgba(13, 29, 54, 0.88);
+    --shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html,
+  body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      radial-gradient(circle at 16% 18%, rgba(88, 230, 255, 0.16), transparent 28%),
+      radial-gradient(circle at 82% 22%, rgba(129, 103, 255, 0.18), transparent 24%),
+      radial-gradient(circle at 50% 82%, rgba(61, 130, 255, 0.14), transparent 30%),
+      linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 48%, var(--bg-3) 100%);
+    color: var(--text-1);
+  }
+
+  body::before,
+  body::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  body::before {
+    background-image:
+      linear-gradient(rgba(123, 172, 255, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(123, 172, 255, 0.07) 1px, transparent 1px);
+    background-size: 120px 120px;
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 92%);
+  }
+
+  body::after {
+    background:
+      linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.04) 48%, transparent 100%),
+      linear-gradient(transparent 0%, rgba(255, 255, 255, 0.03) 48%, transparent 100%);
+    mix-blend-mode: screen;
+  }
+
+  .slide {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+  .slide::before {
+    content: "";
+    position: absolute;
+    inset: 28px;
+    border: 1px solid rgba(139, 188, 255, 0.14);
+    border-radius: 30px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+  }
+
+  .header {
+    position: absolute;
+    top: 62px;
+    left: 92px;
+    right: 92px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    z-index: 3;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 18px;
+    letter-spacing: 0.22em;
+    color: var(--cyan);
+    background: rgba(7, 20, 38, 0.58);
+    border: 1px solid rgba(88, 230, 255, 0.2);
+    backdrop-filter: blur(10px);
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #8df4ff, #4ca7ff);
+    box-shadow: 0 0 16px rgba(88, 230, 255, 0.8);
+  }
+
+  h1 {
+    margin-top: 26px;
+    font-size: 54px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .subtitle {
+    margin-top: 18px;
+    max-width: 900px;
+    font-size: 24px;
+    line-height: 1.65;
+    color: var(--text-2);
+  }
+
+  .tagline {
+    margin-top: 16px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    padding: 10px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(112, 180, 255, 0.18);
+    background: rgba(11, 25, 49, 0.5);
+    color: #dcecff;
+    font-size: 18px;
+  }
+
+  .top-right {
+    width: 430px;
+    padding: 26px 28px;
+    border-radius: 26px;
+    background: linear-gradient(180deg, rgba(13, 29, 54, 0.84), rgba(7, 17, 31, 0.7));
+    border: 1px solid rgba(120, 180, 255, 0.14);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(14px);
+  }
+
+  .panel-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .panel-title strong {
+    font-size: 26px;
+    letter-spacing: 0.04em;
+  }
+
+  .panel-title span {
+    font-size: 15px;
+    color: var(--text-3);
+    letter-spacing: 0.16em;
+  }
+
+  .goals {
+    display: grid;
+    gap: 14px;
+  }
+
+  .goal {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    gap: 16px;
+    align-items: center;
+    padding: 16px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .goal strong {
+    display: block;
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+
+  .goal p {
+    color: var(--text-3);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .goal-num {
+    width: 70px;
+    height: 70px;
+    border-radius: 20px;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(180deg, rgba(88, 230, 255, 0.32), rgba(61, 130, 255, 0.22));
+    border: 1px solid rgba(139, 217, 255, 0.18);
+    box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.06);
+  }
+
+  .pain-panel {
+    position: absolute;
+    left: 92px;
+    top: 356px;
+    width: 420px;
+    padding: 28px 30px 26px;
+    border-radius: 28px;
+    background: linear-gradient(180deg, rgba(34, 14, 25, 0.92), rgba(21, 16, 33, 0.74));
+    border: 1px solid rgba(255, 125, 125, 0.18);
+    box-shadow: var(--shadow);
+    z-index: 3;
+  }
+
+  .pain-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .pain-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    background: linear-gradient(180deg, rgba(255, 125, 125, 0.22), rgba(255, 92, 92, 0.1));
+    border: 1px solid rgba(255, 125, 125, 0.22);
+  }
+
+  .pain-title strong {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 6px;
+  }
+
+  .pain-title span {
+    color: var(--text-2);
+    font-size: 18px;
+  }
+
+  .pain-chip-wrap {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 18px 0 20px;
+  }
+
+  .pain-chip {
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 17px;
+    color: #ffe3e3;
+    background: rgba(255, 125, 125, 0.08);
+    border: 1px solid rgba(255, 125, 125, 0.16);
+  }
+
+  .pain-desc {
+    font-size: 18px;
+    line-height: 1.75;
+    color: rgba(255, 236, 236, 0.8);
+  }
+
+  .diagram {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .ring-svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .node {
+    position: absolute;
+    width: 360px;
+    min-height: 184px;
+    padding: 24px 26px 22px;
+    border-radius: 28px;
+    background: linear-gradient(180deg, rgba(10, 27, 50, 0.88), rgba(7, 18, 35, 0.7));
+    border: 1px solid rgba(118, 180, 255, 0.16);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(14px);
+    z-index: 3;
+  }
+
+  .node::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 28px;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(120, 210, 255, 0.28), transparent 38%, transparent 62%, rgba(255, 255, 255, 0.08));
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .node-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .node-badge {
+    flex: 0 0 72px;
+    width: 72px;
+    height: 72px;
+    border-radius: 22px;
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+    font-weight: 700;
+    color: white;
+    box-shadow: inset 0 0 22px rgba(255, 255, 255, 0.08);
+  }
+
+  .node-meta {
+    flex: 1;
+  }
+
+  .node-kicker {
+    font-size: 15px;
+    letter-spacing: 0.18em;
+    color: var(--text-3);
+    margin-bottom: 8px;
+  }
+
+  .node h3 {
+    font-size: 30px;
+    line-height: 1.18;
+    margin-bottom: 8px;
+  }
+
+  .node p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--text-2);
+  }
+
+  .node-1 { left: 590px; top: 230px; }
+  .node-2 { left: 1020px; top: 230px; }
+  .node-3 { left: 1222px; top: 525px; }
+  .node-4 { left: 780px; top: 760px; width: 420px; }
+  .node-5 { left: 370px; top: 525px; }
+
+  .node-1 .node-badge { background: linear-gradient(180deg, rgba(88, 230, 255, 0.6), rgba(48, 118, 255, 0.5)); }
+  .node-2 .node-badge { background: linear-gradient(180deg, rgba(61, 130, 255, 0.72), rgba(129, 103, 255, 0.52)); }
+  .node-3 .node-badge { background: linear-gradient(180deg, rgba(129, 103, 255, 0.72), rgba(174, 105, 255, 0.52)); }
+  .node-4 .node-badge { background: linear-gradient(180deg, rgba(72, 223, 168, 0.72), rgba(44, 167, 196, 0.52)); }
+  .node-5 .node-badge { background: linear-gradient(180deg, rgba(255, 200, 99, 0.76), rgba(255, 152, 79, 0.56)); }
+
+  .core {
+    position: absolute;
+    left: 720px;
+    top: 385px;
+    width: 480px;
+    height: 350px;
+    display: grid;
+    place-items: center;
+    z-index: 2;
+  }
+
+  .core::before,
+  .core::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  .core::before {
+    width: 324px;
+    height: 324px;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(88, 230, 255, 0.18), rgba(18, 45, 82, 0.24) 42%, rgba(8, 18, 35, 0.08) 70%, transparent 72%);
+    box-shadow:
+      0 0 0 1px rgba(135, 203, 255, 0.18),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+      0 0 90px rgba(61, 130, 255, 0.16);
+  }
+
+  .core::after {
+    width: 212px;
+    height: 212px;
+    background:
+      radial-gradient(circle at 50% 40%, rgba(116, 246, 255, 0.18), rgba(18, 48, 95, 0.78) 62%, rgba(9, 18, 33, 0.92) 100%);
+    border: 1px solid rgba(160, 219, 255, 0.16);
+    box-shadow: inset 0 0 24px rgba(255, 255, 255, 0.06), 0 0 54px rgba(88, 230, 255, 0.14);
+  }
+
+  .core-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+  }
+
+  .core-content .small {
+    font-size: 18px;
+    letter-spacing: 0.24em;
+    color: var(--text-3);
+    margin-bottom: 12px;
+  }
+
+  .core-content .big {
+    font-size: 40px;
+    line-height: 1.2;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .core-content .big span {
+    color: var(--cyan);
+  }
+
+  .core-tags {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  .core-tag {
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 15px;
+    color: #d9efff;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(136, 197, 255, 0.14);
+  }
+
+  .bottom-band {
+    position: absolute;
+    left: 92px;
+    right: 92px;
+    bottom: 48px;
+    height: 96px;
+    padding: 0 28px;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    gap: 24px;
+    border-radius: 28px;
+    background: linear-gradient(90deg, rgba(8, 22, 43, 0.88), rgba(11, 30, 56, 0.62));
+    border: 1px solid rgba(124, 189, 255, 0.14);
+    box-shadow: var(--shadow);
+    z-index: 3;
+  }
+
+  .flow-note {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 24px;
+    color: var(--text-2);
+    white-space: nowrap;
+  }
+
+  .flow-note strong {
+    font-size: 30px;
+    color: white;
+  }
+
+  .flow-note .accent {
+    color: var(--cyan);
+  }
+
+  .metrics {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+  }
+
+  .metric {
+    min-width: 210px;
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .metric .label {
+    font-size: 16px;
+    color: var(--text-3);
+    margin-bottom: 8px;
+  }
+
+  .metric .value {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .corner {
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    border: 1px solid rgba(122, 185, 255, 0.08);
+    z-index: 0;
+  }
+
+  .corner.lt {
+    top: 28px;
+    left: 28px;
+    border-right: none;
+    border-bottom: none;
+    border-top-left-radius: 30px;
+  }
+
+  .corner.rb {
+    right: 28px;
+    bottom: 28px;
+    border-left: none;
+    border-top: none;
+    border-bottom-right-radius: 30px;
+  }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <div class="corner lt"></div>
+    <div class="corner rb"></div>
+
+    <div class="header">
+      <div>
+        <div class="eyebrow">CORE BUSINESS CLOSED LOOP</div>
+        <h1>核心业务闭环流向<br>台区负荷异常治理的智能化改造主线</h1>
+        <div class="subtitle">
+          围绕“台区负荷异常频发”的现状痛点，系统构建从异常识别、策略推演、执行派单、效果评估到案例沉淀的
+          <strong style="color:#ffffff;">五步智能闭环</strong>，实现治理决策持续迭代升级。
+        </div>
+        <div class="tagline">
+          <div class="tag">过载</div>
+          <div class="tag">负荷波动</div>
+          <div class="tag">三相不平衡</div>
+          <div class="tag">知识驱动治理</div>
+        </div>
+      </div>
+
+      <div class="top-right">
+        <div class="panel-title">
+          <strong>闭环价值目标</strong>
+          <span>VALUE TARGET</span>
+        </div>
+        <div class="goals">
+          <div class="goal">
+            <div class="goal-num">01</div>
+            <div>
+              <strong>更快识别</strong>
+              <p>从海量数据中自动锁定重过载台区与异常根因，缩短人工排查链路。</p>
+            </div>
+          </div>
+          <div class="goal">
+            <div class="goal-num">02</div>
+            <div>
+              <strong>更优治理</strong>
+              <p>基于知识库和沙盘推演筛选最优治理策略，提升处置命中率与落地效率。</p>
+            </div>
+          </div>
+          <div class="goal">
+            <div class="goal-num">03</div>
+            <div>
+              <strong>持续进化</strong>
+              <p>将验证有效的案例沉淀入库，形成可复用、可迭代的智能运维知识体系。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pain-panel">
+      <div class="pain-head">
+        <div class="pain-icon">!</div>
+        <div class="pain-title">
+          <strong>现状痛点</strong>
+          <span>台区负荷异常频发，治理依赖人工经验</span>
+        </div>
+      </div>
+      <div class="pain-chip-wrap">
+        <div class="pain-chip">重过载</div>
+        <div class="pain-chip">波动异常</div>
+        <div class="pain-chip">三相不平衡</div>
+      </div>
+      <div class="pain-desc">
+        传统处理方式存在感知分散、根因定位慢、策略选择凭经验、执行协同弱、效果复盘难等问题，难以支撑精益化运维。
+      </div>
+    </div>
+
+    <div class="diagram">
+      <svg class="ring-svg" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="ringStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#5de9ff" stop-opacity="0.72"/>
+            <stop offset="45%" stop-color="#4d93ff" stop-opacity="0.7"/>
+            <stop offset="100%" stop-color="#8c71ff" stop-opacity="0.72"/>
+          </linearGradient>
+          <linearGradient id="ringSoft" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#5de9ff" stop-opacity="0.12"/>
+            <stop offset="50%" stop-color="#4d93ff" stop-opacity="0.24"/>
+            <stop offset="100%" stop-color="#8c71ff" stop-opacity="0.12"/>
+          </linearGradient>
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="8" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+          <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+            <path d="M0,0 L10,5 L0,10 Z" fill="#69c6ff" fill-opacity="0.85"/>
+          </marker>
+        </defs>
+
+        <ellipse cx="960" cy="560" rx="430" ry="268"
+          fill="none"
+          stroke="url(#ringSoft)"
+          stroke-width="56"
+          stroke-linecap="round"
+          opacity="0.22"/>
+
+        <ellipse cx="960" cy="560" rx="430" ry="268"
+          fill="none"
+          stroke="url(#ringStroke)"
+          stroke-width="4"
+          stroke-dasharray="18 12"
+          opacity="0.85"
+          filter="url(#glow)"/>
+
+        <ellipse cx="960" cy="560" rx="364" ry="212"
+          fill="none"
+          stroke="#8fd9ff"
+          stroke-opacity="0.14"
+          stroke-width="1.5"
+          stroke-dasharray="5 12"/>
+
+        <path d="M706 308 C815 258, 944 250, 1038 291"
+          fill="none" stroke="#74d7ff" stroke-opacity="0.82" stroke-width="3" marker-end="url(#arrow)"/>
+        <path d="M1288 419 C1347 490, 1365 567, 1331 642"
+          fill="none" stroke="#7e89ff" stroke-opacity="0.82" stroke-width="3" marker-end="url(#arrow)"/>
+        <path d="M1214 844 C1106 903, 942 904, 821 860"
+          fill="none" stroke="#53d9be" stroke-opacity="0.82" stroke-width="3" marker-end="url(#arrow)"/>
+        <path d="M681 787 C570 725, 534 642, 546 541"
+          fill="none" stroke="#f6c36e" stroke-opacity="0.82" stroke-width="3" marker-end="url(#arrow)"/>
+        <path d="M522 438 C564 356, 632 312, 709 303"
+          fill="none" stroke="#6adfff" stroke-opacity="0.82" stroke-width="3" marker-end="url(#arrow)"/>
+
+        <g fill="#d8eeff" fill-opacity="0.68" font-size="18" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">
+          <text x="817" y="266">异常识别</text>
+          <text x="1143" y="266">策略推演</text>
+          <text x="1410" y="600">智能执行</text>
+          <text x="1010" y="940">效果验证</text>
+          <text x="306" y="598">案例沉淀</text>
+        </g>
+
+        <g>
+          <circle cx="960" cy="560" r="8" fill="#72ecff"/>
+          <circle cx="706" cy="322" r="6" fill="#72ecff" fill-opacity="0.8"/>
+          <circle cx="1214" cy="322" r="6" fill="#67a4ff" fill-opacity="0.8"/>
+          <circle cx="1366" cy="615" r="6" fill="#9d7cff" fill-opacity="0.8"/>
+          <circle cx="990" cy="860" r="6" fill="#53d9be" fill-opacity="0.8"/>
+          <circle cx="554" cy="615" r="6" fill="#ffc863" fill-opacity="0.8"/>
+        </g>
+      </svg>
+
+      <div class="core">
+        <div class="core-content">
+          <div class="small">SMART GOVERNANCE LOOP</div>
+          <div class="big">台区负荷治理<br><span>智能闭环中枢</span></div>
+          <div class="core-tags">
+            <div class="core-tag">多源数据</div>
+            <div class="core-tag">知识图谱</div>
+            <div class="core-tag">治理策略库</div>
+            <div class="core-tag">工单协同</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="node node-1">
+        <div class="node-top">
+          <div class="node-badge">识</div>
+          <div class="node-meta">
+            <div class="node-kicker">STEP 01</div>
+            <h3>精准感知与诊断</h3>
+          </div>
+        </div>
+        <p>融合多源实时/历史数据，自动识别重过载台区并匹配知识图谱，快速锁定异常根因。</p>
+      </div>
+
+      <div class="node node-2">
+        <div class="node-top">
+          <div class="node-badge">谋</div>
+          <div class="node-meta">
+            <div class="node-kicker">STEP 02</div>
+            <h3>策略生成与推演</h3>
+          </div>
+        </div>
+        <p>依托根因匹配知识库生成治理策略，并通过“历史数据输入-策略执行-效果评估”沙盘推演筛选最优解。</p>
+      </div>
+
+      <div class="node node-3">
+        <div class="node-top">
+          <div class="node-badge">动</div>
+          <div class="node-meta">
+            <div class="node-kicker">STEP 03</div>
+            <h3>智能派单与执行</h3>
+          </div>
+        </div>
+        <p>工单助手自动解析任务、匹配下发规则，一键触达一线作业人员，推动策略快速落地。</p>
+      </div>
+
+      <div class="node node-4">
+        <div class="node-top">
+          <div class="node-badge">评</div>
+          <div class="node-meta">
+            <div class="node-kicker">STEP 04</div>
+            <h3>效果评估与报告</h3>
+          </div>
+        </div>
+        <p>追踪任务进度，对比治理前后运行数据验证消缺效果，自动生成智能评估报告。</p>
+      </div>
+
+      <div class="node node-5">
+        <div class="node-top">
+          <div class="node-badge">淀</div>
+          <div class="node-meta">
+            <div class="node-kicker">STEP 05</div>
+            <h3>案例反哺与进化</h3>
+          </div>
+        </div>
+        <p>将经过验证的有效治理过程沉淀为典型案例，持续丰富知识库，实现智能化运维自我迭代。</p>
+      </div>
+    </div>
+
+    <div class="bottom-band">
+      <div class="flow-note">
+        <strong>业务主线</strong>
+        <span><span class="accent">识</span>异常</span>
+        <span>→</span>
+        <span><span class="accent">谋</span>策略</span>
+        <span>→</span>
+        <span><span class="accent">动</span>执行</span>
+        <span>→</span>
+        <span><span class="accent">评</span>成效</span>
+        <span>→</span>
+        <span><span class="accent">淀</span>案例</span>
+      </div>
+      <div class="metrics">
+        <div class="metric">
+          <div class="label">治理方式</div>
+          <div class="value">由经验驱动转向知识驱动</div>
+        </div>
+        <div class="metric">
+          <div class="label">闭环结果</div>
+          <div class="value">形成可持续进化的运维决策体系</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

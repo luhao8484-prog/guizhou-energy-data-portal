@@ -1,0 +1,293 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="168" y1="68" x2="1760" y2="1012" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#07111F"/>
+      <stop offset="0.52" stop-color="#0B1A31"/>
+      <stop offset="1" stop-color="#13335D"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(246 160) rotate(90) scale(260 380)">
+      <stop stop-color="#58E6FF" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#58E6FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1602 186) rotate(90) scale(250 360)">
+      <stop stop-color="#8167FF" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#8167FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="coreOuter" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(960 560) rotate(90) scale(172)">
+      <stop stop-color="#68F0FF" stop-opacity="0.18"/>
+      <stop offset="0.52" stop-color="#1B477E" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#0B1426" stop-opacity="0.06"/>
+    </radialGradient>
+    <radialGradient id="coreInner" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(960 548) rotate(90) scale(108)">
+      <stop stop-color="#7CF5FF" stop-opacity="0.2"/>
+      <stop offset="0.58" stop-color="#14376B" stop-opacity="0.84"/>
+      <stop offset="1" stop-color="#0A162A"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="518" y1="284" x2="1390" y2="824" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5DE9FF" stop-opacity="0.78"/>
+      <stop offset="0.5" stop-color="#4D93FF" stop-opacity="0.74"/>
+      <stop offset="1" stop-color="#8C71FF" stop-opacity="0.78"/>
+    </linearGradient>
+    <linearGradient id="softRing" x1="518" y1="284" x2="1390" y2="824" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5DE9FF" stop-opacity="0.12"/>
+      <stop offset="0.5" stop-color="#4D93FF" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#8C71FF" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="badge1" x1="626" y1="274" x2="674" y2="344" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#67F0FF" stop-opacity="0.72"/>
+      <stop offset="1" stop-color="#2E76FF" stop-opacity="0.54"/>
+    </linearGradient>
+    <linearGradient id="badge2" x1="1056" y1="274" x2="1104" y2="344" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3D82FF" stop-opacity="0.78"/>
+      <stop offset="1" stop-color="#8167FF" stop-opacity="0.58"/>
+    </linearGradient>
+    <linearGradient id="badge3" x1="1258" y1="569" x2="1306" y2="639" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8167FF" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#AA69FF" stop-opacity="0.58"/>
+    </linearGradient>
+    <linearGradient id="badge4" x1="816" y1="804" x2="864" y2="874" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#48DFA8" stop-opacity="0.82"/>
+      <stop offset="1" stop-color="#2CA7C4" stop-opacity="0.58"/>
+    </linearGradient>
+    <linearGradient id="badge5" x1="406" y1="569" x2="454" y2="639" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFC863" stop-opacity="0.84"/>
+      <stop offset="1" stop-color="#FF984F" stop-opacity="0.62"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="24" stdDeviation="28" flood-color="#000000" flood-opacity="0.28"/>
+    </filter>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <marker id="arrowCyan" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10V0Z" fill="#74D7FF" fill-opacity="0.88"/>
+    </marker>
+    <marker id="arrowViolet" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10V0Z" fill="#8B7FFF" fill-opacity="0.88"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10V0Z" fill="#5CE1BE" fill-opacity="0.88"/>
+    </marker>
+    <marker id="arrowAmber" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10V0Z" fill="#F6C36E" fill-opacity="0.88"/>
+    </marker>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#glowA)"/>
+  <rect width="1920" height="1080" fill="url(#glowB)"/>
+
+  <g opacity="0.08">
+    <path d="M0 120H1920M0 240H1920M0 360H1920M0 480H1920M0 600H1920M0 720H1920M0 840H1920M0 960H1920" stroke="#9BCBFF"/>
+    <path d="M120 0V1080M240 0V1080M360 0V1080M480 0V1080M600 0V1080M720 0V1080M840 0V1080M960 0V1080M1080 0V1080M1200 0V1080M1320 0V1080M1440 0V1080M1560 0V1080M1680 0V1080M1800 0V1080" stroke="#9BCBFF"/>
+  </g>
+
+  <rect x="28" y="28" width="1864" height="1024" rx="30" stroke="#8BBCFF" stroke-opacity="0.14"/>
+  <path d="M28 188V28H188" stroke="#8BBCFF" stroke-opacity="0.12"/>
+  <path d="M1732 1052H1892V892" stroke="#8BBCFF" stroke-opacity="0.12"/>
+
+  <g filter="url(#shadow)">
+    <rect x="1402" y="62" width="430" height="318" rx="26" fill="#0E1F3A" fill-opacity="0.88"/>
+    <rect x="1402.5" y="62.5" width="429" height="317" rx="25.5" stroke="#78B4FF" stroke-opacity="0.14"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="92" y="356" width="420" height="274" rx="28" fill="#21111F" fill-opacity="0.92"/>
+    <rect x="92.5" y="356.5" width="419" height="273" rx="27.5" stroke="#FF7D7D" stroke-opacity="0.18"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="92" y="936" width="1736" height="96" rx="28" fill="#0A1C35" fill-opacity="0.92"/>
+    <rect x="92.5" y="936.5" width="1735" height="95" rx="27.5" stroke="#7CBDFF" stroke-opacity="0.14"/>
+  </g>
+
+  <g>
+    <rect x="92" y="74" width="388" height="42" rx="21" fill="#071426" fill-opacity="0.7"/>
+    <rect x="92.5" y="74.5" width="387" height="41" rx="20.5" stroke="#58E6FF" stroke-opacity="0.2"/>
+    <circle cx="117" cy="95" r="5" fill="#58E6FF"/>
+    <text x="138" y="102" fill="#58E6FF" font-size="18" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" letter-spacing="4.2">CORE BUSINESS CLOSED LOOP</text>
+
+    <text x="92" y="178" fill="#EEF6FF" font-size="54" font-weight="700" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">核心业务闭环流向</text>
+    <text x="92" y="238" fill="#EEF6FF" font-size="54" font-weight="700" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">台区负荷异常治理的智能化改造主线</text>
+
+    <text x="92" y="302" fill="rgba(238,246,255,0.74)" font-size="24" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">围绕“台区负荷异常频发”的现状痛点，系统构建从异常识别、策略推演、执行派单、效果评估到案例沉淀的</text>
+    <text x="92" y="344" fill="rgba(238,246,255,0.74)" font-size="24" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">五步智能闭环，实现治理决策持续迭代升级。</text>
+
+    <g font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18">
+      <rect x="92" y="3920" width="0" height="0" fill="none"/>
+      <rect x="92" y="392" width="92" height="40" rx="12" fill="#10243F"/>
+      <rect x="200" y="392" width="126" height="40" rx="12" fill="#10243F"/>
+      <rect x="342" y="392" width="144" height="40" rx="12" fill="#10243F"/>
+      <rect x="502" y="392" width="162" height="40" rx="12" fill="#10243F"/>
+      <rect x="92.5" y="392.5" width="91" height="39" rx="11.5" stroke="#70B4FF" stroke-opacity="0.16"/>
+      <rect x="200.5" y="392.5" width="125" height="39" rx="11.5" stroke="#70B4FF" stroke-opacity="0.16"/>
+      <rect x="342.5" y="392.5" width="143" height="39" rx="11.5" stroke="#70B4FF" stroke-opacity="0.16"/>
+      <rect x="502.5" y="392.5" width="161" height="39" rx="11.5" stroke="#70B4FF" stroke-opacity="0.16"/>
+      <text x="122" y="418" fill="#DCECFF">过载</text>
+      <text x="233" y="418" fill="#DCECFF">负荷波动</text>
+      <text x="374" y="418" fill="#DCECFF">三相不平衡</text>
+      <text x="531" y="418" fill="#DCECFF">知识驱动治理</text>
+    </g>
+  </g>
+
+  <g font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">
+    <text x="1430" y="108" fill="#EEF6FF" font-size="28" font-weight="700">闭环价值目标</text>
+    <text x="1713" y="108" fill="rgba(238,246,255,0.56)" font-size="15" letter-spacing="2.4">VALUE TARGET</text>
+
+    <g>
+      <rect x="1428" y="136" width="378" height="68" rx="18" fill="rgba(255,255,255,0.04)"/>
+      <rect x="1438" y="146" width="52" height="52" rx="16" fill="#173252"/>
+      <text x="1451" y="181" fill="#FFFFFF" font-size="26" font-weight="700">01</text>
+      <text x="1510" y="166" fill="#FFFFFF" font-size="22" font-weight="700">更快识别</text>
+      <text x="1510" y="192" fill="rgba(238,246,255,0.56)" font-size="15">自动锁定重过载台区与异常根因，缩短人工排查链路。</text>
+    </g>
+    <g>
+      <rect x="1428" y="218" width="378" height="68" rx="18" fill="rgba(255,255,255,0.04)"/>
+      <rect x="1438" y="228" width="52" height="52" rx="16" fill="#173252"/>
+      <text x="1451" y="263" fill="#FFFFFF" font-size="26" font-weight="700">02</text>
+      <text x="1510" y="248" fill="#FFFFFF" font-size="22" font-weight="700">更优治理</text>
+      <text x="1510" y="274" fill="rgba(238,246,255,0.56)" font-size="15">通过知识库与沙盘推演筛选最优策略，提升处置命中率。</text>
+    </g>
+    <g>
+      <rect x="1428" y="300" width="378" height="68" rx="18" fill="rgba(255,255,255,0.04)"/>
+      <rect x="1438" y="310" width="52" height="52" rx="16" fill="#173252"/>
+      <text x="1451" y="345" fill="#FFFFFF" font-size="26" font-weight="700">03</text>
+      <text x="1510" y="330" fill="#FFFFFF" font-size="22" font-weight="700">持续进化</text>
+      <text x="1510" y="356" fill="rgba(238,246,255,0.56)" font-size="15">将有效治理案例沉淀入库，形成可复用的智能运维知识体系。</text>
+    </g>
+  </g>
+
+  <g font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">
+    <rect x="122" y="384" width="52" height="52" rx="16" fill="#3A1B29" stroke="#FF7D7D" stroke-opacity="0.2"/>
+    <text x="144" y="419" text-anchor="middle" fill="#FFD7D7" font-size="28" font-weight="700">!</text>
+    <text x="194" y="408" fill="#FFFFFF" font-size="30" font-weight="700">现状痛点</text>
+    <text x="194" y="438" fill="rgba(238,246,255,0.74)" font-size="18">台区负荷异常频发，治理依赖人工经验</text>
+
+    <rect x="122" y="470" width="96" height="38" rx="19" fill="rgba(255,125,125,0.08)" stroke="#FF7D7D" stroke-opacity="0.16"/>
+    <rect x="230" y="470" width="112" height="38" rx="19" fill="rgba(255,125,125,0.08)" stroke="#FF7D7D" stroke-opacity="0.16"/>
+    <rect x="354" y="470" width="128" height="38" rx="19" fill="rgba(255,125,125,0.08)" stroke="#FF7D7D" stroke-opacity="0.16"/>
+    <text x="170" y="495" text-anchor="middle" fill="#FFE3E3" font-size="17">重过载</text>
+    <text x="286" y="495" text-anchor="middle" fill="#FFE3E3" font-size="17">波动异常</text>
+    <text x="418" y="495" text-anchor="middle" fill="#FFE3E3" font-size="17">三相不平衡</text>
+
+    <text x="122" y="546" fill="rgba(255,236,236,0.82)" font-size="18">传统处理方式存在感知分散、根因定位慢、策略选择凭经验、</text>
+    <text x="122" y="578" fill="rgba(255,236,236,0.82)" font-size="18">执行协同弱、效果复盘难等问题，难以支撑精益化运维。</text>
+  </g>
+
+  <g>
+    <ellipse cx="960" cy="560" rx="430" ry="268" fill="none" stroke="url(#softRing)" stroke-width="56" opacity="0.24"/>
+    <ellipse cx="960" cy="560" rx="430" ry="268" fill="none" stroke="url(#ring)" stroke-width="4" stroke-dasharray="18 12" filter="url(#softGlow)"/>
+    <ellipse cx="960" cy="560" rx="364" ry="212" fill="none" stroke="#8FD9FF" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="5 12"/>
+
+    <path d="M706 308C815 258 944 250 1038 291" stroke="#74D7FF" stroke-opacity="0.82" stroke-width="3" marker-end="url(#arrowCyan)"/>
+    <path d="M1288 419C1347 490 1365 567 1331 642" stroke="#7E89FF" stroke-opacity="0.82" stroke-width="3" marker-end="url(#arrowViolet)"/>
+    <path d="M1214 844C1106 903 942 904 821 860" stroke="#53D9BE" stroke-opacity="0.82" stroke-width="3" marker-end="url(#arrowGreen)"/>
+    <path d="M681 787C570 725 534 642 546 541" stroke="#F6C36E" stroke-opacity="0.82" stroke-width="3" marker-end="url(#arrowAmber)"/>
+    <path d="M522 438C564 356 632 312 709 303" stroke="#6ADFFF" stroke-opacity="0.82" stroke-width="3" marker-end="url(#arrowCyan)"/>
+
+    <circle cx="960" cy="560" r="162" fill="url(#coreOuter)" stroke="#87CBFF" stroke-opacity="0.18"/>
+    <circle cx="960" cy="560" r="106" fill="url(#coreInner)" stroke="#A0DBFF" stroke-opacity="0.16"/>
+
+    <text x="960" y="510" text-anchor="middle" fill="rgba(238,246,255,0.56)" font-size="18" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" letter-spacing="4.2">SMART GOVERNANCE LOOP</text>
+    <text x="960" y="555" text-anchor="middle" fill="#EEF6FF" font-size="40" font-weight="700" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">台区负荷治理</text>
+    <text x="960" y="602" text-anchor="middle" fill="#58E6FF" font-size="40" font-weight="700" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">智能闭环中枢</text>
+
+    <g font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="15">
+      <rect x="858" y="634" width="84" height="30" rx="15" fill="rgba(255,255,255,0.05)" stroke="#88C5FF" stroke-opacity="0.14"/>
+      <rect x="950" y="634" width="84" height="30" rx="15" fill="rgba(255,255,255,0.05)" stroke="#88C5FF" stroke-opacity="0.14"/>
+      <rect x="818" y="672" width="102" height="30" rx="15" fill="rgba(255,255,255,0.05)" stroke="#88C5FF" stroke-opacity="0.14"/>
+      <rect x="930" y="672" width="102" height="30" rx="15" fill="rgba(255,255,255,0.05)" stroke="#88C5FF" stroke-opacity="0.14"/>
+      <text x="900" y="654" text-anchor="middle" fill="#D9EFFF">多源数据</text>
+      <text x="992" y="654" text-anchor="middle" fill="#D9EFFF">知识图谱</text>
+      <text x="869" y="692" text-anchor="middle" fill="#D9EFFF">治理策略库</text>
+      <text x="981" y="692" text-anchor="middle" fill="#D9EFFF">工单协同</text>
+    </g>
+  </g>
+
+  <g font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">
+    <text x="818" y="266" fill="rgba(216,238,255,0.7)" font-size="18">异常识别</text>
+    <text x="1146" y="266" fill="rgba(216,238,255,0.7)" font-size="18">策略推演</text>
+    <text x="1410" y="600" fill="rgba(216,238,255,0.7)" font-size="18">智能执行</text>
+    <text x="1014" y="940" fill="rgba(216,238,255,0.7)" font-size="18">效果验证</text>
+    <text x="306" y="600" fill="rgba(216,238,255,0.7)" font-size="18">案例沉淀</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="590" y="230" width="360" height="192" rx="28" fill="#0A1B32" fill-opacity="0.9"/>
+    <rect x="590.5" y="230.5" width="359" height="191" rx="27.5" stroke="#76B5FF" stroke-opacity="0.16"/>
+    <rect x="616" y="254" width="72" height="72" rx="22" fill="url(#badge1)"/>
+    <text x="652" y="302" text-anchor="middle" fill="#FFFFFF" font-size="32" font-weight="700" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">识</text>
+    <text x="708" y="276" fill="rgba(238,246,255,0.56)" font-size="15" letter-spacing="2.8" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">STEP 01</text>
+    <text x="708" y="314" fill="#FFFFFF" font-size="30" font-weight="700" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">精准感知与诊断</text>
+    <text x="616" y="364" fill="rgba(238,246,255,0.74)" font-size="18" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">融合多源实时/历史数据，自动识别重过载台区并匹配</text>
+    <text x="616" y="394" fill="rgba(238,246,255,0.74)" font-size="18" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">知识图谱，快速锁定异常根因。</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1020" y="230" width="360" height="192" rx="28" fill="#0A1B32" fill-opacity="0.9"/>
+    <rect x="1020.5" y="230.5" width="359" height="191" rx="27.5" stroke="#76B5FF" stroke-opacity="0.16"/>
+    <rect x="1046" y="254" width="72" height="72" rx="22" fill="url(#badge2)"/>
+    <text x="1082" y="302" text-anchor="middle" fill="#FFFFFF" font-size="32" font-weight="700" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">谋</text>
+    <text x="1138" y="276" fill="rgba(238,246,255,0.56)" font-size="15" letter-spacing="2.8" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">STEP 02</text>
+    <text x="1138" y="314" fill="#FFFFFF" font-size="30" font-weight="700" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">策略生成与推演</text>
+    <text x="1046" y="364" fill="rgba(238,246,255,0.74)" font-size="18" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">依托根因匹配知识库生成治理策略，并通过“历史数据</text>
+    <text x="1046" y="394" fill="rgba(238,246,255,0.74)" font-size="18" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">输入-策略执行-效果评估”沙盘推演筛选最优解。</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1222" y="525" width="360" height="192" rx="28" fill="#0A1B32" fill-opacity="0.9"/>
+    <rect x="1222.5" y="525.5" width="359" height="191" rx="27.5" stroke="#76B5FF" stroke-opacity="0.16"/>
+    <rect x="1248" y="549" width="72" height="72" rx="22" fill="url(#badge3)"/>
+    <text x="1284" y="597" text-anchor="middle" fill="#FFFFFF" font-size="32" font-weight="700" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">动</text>
+    <text x="1340" y="571" fill="rgba(238,246,255,0.56)" font-size="15" letter-spacing="2.8" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">STEP 03</text>
+    <text x="1340" y="609" fill="#FFFFFF" font-size="30" font-weight="700" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">智能派单与执行</text>
+    <text x="1248" y="659" fill="rgba(238,246,255,0.74)" font-size="18" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">工单助手自动解析任务、匹配下发规则，一键触达一线</text>
+    <text x="1248" y="689" fill="rgba(238,246,255,0.74)" font-size="18" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">作业人员，推动策略快速落地。</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="780" y="760" width="420" height="192" rx="28" fill="#0A1B32" fill-opacity="0.9"/>
+    <rect x="780.5" y="760.5" width="419" height="191" rx="27.5" stroke="#76B5FF" stroke-opacity="0.16"/>
+    <rect x="806" y="784" width="72" height="72" rx="22" fill="url(#badge4)"/>
+    <text x="842" y="832" text-anchor="middle" fill="#FFFFFF" font-size="32" font-weight="700" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">评</text>
+    <text x="898" y="806" fill="rgba(238,246,255,0.56)" font-size="15" letter-spacing="2.8" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">STEP 04</text>
+    <text x="898" y="844" fill="#FFFFFF" font-size="30" font-weight="700" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">效果评估与报告</text>
+    <text x="806" y="894" fill="rgba(238,246,255,0.74)" font-size="18" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">追踪任务进度，对比治理前后运行数据验证消缺效果，</text>
+    <text x="806" y="924" fill="rgba(238,246,255,0.74)" font-size="18" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">自动生成智能评估报告。</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="370" y="525" width="360" height="192" rx="28" fill="#0A1B32" fill-opacity="0.9"/>
+    <rect x="370.5" y="525.5" width="359" height="191" rx="27.5" stroke="#76B5FF" stroke-opacity="0.16"/>
+    <rect x="396" y="549" width="72" height="72" rx="22" fill="url(#badge5)"/>
+    <text x="432" y="597" text-anchor="middle" fill="#FFFFFF" font-size="32" font-weight="700" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">淀</text>
+    <text x="488" y="571" fill="rgba(238,246,255,0.56)" font-size="15" letter-spacing="2.8" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">STEP 05</text>
+    <text x="488" y="609" fill="#FFFFFF" font-size="30" font-weight="700" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">案例反哺与进化</text>
+    <text x="396" y="659" fill="rgba(238,246,255,0.74)" font-size="18" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">将经过验证的有效治理过程沉淀为典型案例，持续丰富</text>
+    <text x="396" y="689" fill="rgba(238,246,255,0.74)" font-size="18" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">知识库，实现智能化运维自我迭代。</text>
+  </g>
+
+  <g font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">
+    <text x="122" y="993" fill="#FFFFFF" font-size="30" font-weight="700">业务主线</text>
+    <text x="272" y="994" fill="rgba(238,246,255,0.74)" font-size="24"><tspan fill="#58E6FF">识</tspan>异常</text>
+    <text x="370" y="994" fill="rgba(238,246,255,0.74)" font-size="24">→</text>
+    <text x="406" y="994" fill="rgba(238,246,255,0.74)" font-size="24"><tspan fill="#58E6FF">谋</tspan>策略</text>
+    <text x="504" y="994" fill="rgba(238,246,255,0.74)" font-size="24">→</text>
+    <text x="540" y="994" fill="rgba(238,246,255,0.74)" font-size="24"><tspan fill="#58E6FF">动</tspan>执行</text>
+    <text x="638" y="994" fill="rgba(238,246,255,0.74)" font-size="24">→</text>
+    <text x="674" y="994" fill="rgba(238,246,255,0.74)" font-size="24"><tspan fill="#58E6FF">评</tspan>成效</text>
+    <text x="772" y="994" fill="rgba(238,246,255,0.74)" font-size="24">→</text>
+    <text x="808" y="994" fill="rgba(238,246,255,0.74)" font-size="24"><tspan fill="#58E6FF">淀</tspan>案例</text>
+
+    <rect x="1094" y="956" width="320" height="56" rx="18" fill="rgba(255,255,255,0.04)"/>
+    <rect x="1428" y="956" width="356" height="56" rx="18" fill="rgba(255,255,255,0.04)"/>
+    <text x="1114" y="978" fill="rgba(238,246,255,0.56)" font-size="16">治理方式</text>
+    <text x="1114" y="1002" fill="#FFFFFF" font-size="24" font-weight="700">由经验驱动转向知识驱动</text>
+    <text x="1448" y="978" fill="rgba(238,246,255,0.56)" font-size="16">闭环结果</text>
+    <text x="1448" y="1002" fill="#FFFFFF" font-size="24" font-weight="700">形成可持续进化的运维决策体系</text>
+  </g>
+</svg>
